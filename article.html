@@ -17,8 +17,6 @@
   <article class="article">
     <header class="article-head">
       <div class="wrap narrow">
-        <nav class="crumbs" aria-label="Breadcrumb"><a href="index.html">Home</a> / <a href="blog.html">Blog</a> / <span id="aCrumb"></span></nav>
-        <span class="kicker" id="aTag"></span>
         <h1 id="aTitle"></h1>
         <p class="lead" id="aExcerpt"></p>
         <div class="byline"><span class="avatar-sm">AA</span><span><strong>Ali Amin</strong><span id="aMins"></span></span></div>
@@ -62,11 +60,9 @@ document.addEventListener("site:ready", function () {
   var post = POSTS.filter(function (p) { return p.slug === slug; })[0] || POSTS[0], a = ARTICLES[post.slug];
   document.title = post.title + " | Pharmtech";
   document.querySelector('meta[name=description]').setAttribute("content", post.excerpt);
-  document.getElementById("aCrumb").textContent = post.tag;
-  document.getElementById("aTag").textContent = post.tag;
   document.getElementById("aTitle").textContent = post.title;
   document.getElementById("aExcerpt").textContent = post.excerpt;
-  document.getElementById("aMins").textContent = post.mins + " min read";
+  document.getElementById("aMins").textContent = DATE + " · " + post.mins + " min read";
   var img = document.getElementById("aImg"); img.src = post.img; img.alt = "";
   document.getElementById("aKey").textContent = a.key;
   document.getElementById("aBody").innerHTML = a.body.join("");

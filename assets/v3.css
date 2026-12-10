@@ -524,7 +524,7 @@ body.cart-open { overflow: hidden; }
 
 /* Cart lines (drawer + page) */
 .lines { list-style: none; margin: 0; padding: 0; }
-.line {
+.cart-line {
   display: grid; grid-template-columns: 1fr auto; grid-template-areas: "name total" "variant variant" "qty remove";
   gap: 6px 12px; padding: 18px 0; border-bottom: 1px solid rgba(9, 16, 30, .2);
 }
@@ -544,7 +544,7 @@ body.cart-open { overflow: hidden; }
 /* Cart page */
 .cart-page { display: grid; grid-template-columns: 1fr 380px; gap: 48px; align-items: start; }
 .lines-page { border-top: 1.5px solid var(--ink); }
-.lines-page .line { grid-template-columns: 2fr auto auto auto; grid-template-areas: "name qty total remove" "variant qty total remove"; align-items: center; gap: 4px 28px; padding: 24px 0; }
+.lines-page .cart-line { grid-template-columns: 2fr auto auto auto; grid-template-areas: "name qty total remove" "variant qty total remove"; align-items: center; gap: 4px 28px; padding: 24px 0; }
 .lines-page .line-name { font-size: 1.15rem; }
 .lines-page .line-qty { margin-top: 0; }
 .lines-page .line-remove { align-self: center; }
@@ -564,7 +564,7 @@ body.cart-open { overflow: hidden; }
 @media (max-width: 900px) {
   .cart-page { grid-template-columns: 1fr; gap: 28px; }
   .summary { position: static; }
-  .lines-page .line { grid-template-columns: 1fr auto; grid-template-areas: "name total" "variant variant" "qty remove"; gap: 6px 12px; }
+  .lines-page .cart-line { grid-template-columns: 1fr auto; grid-template-areas: "name total" "variant variant" "qty remove"; gap: 6px 12px; }
   .lines-page .line-qty { margin-top: 6px; }
 }
 .toast { z-index: 90; }
@@ -600,3 +600,8 @@ body.cart-open { overflow: hidden; }
   .article-img img { aspect-ratio: 16 / 10; }
 }
 .article-img img { height: auto; }
+/* Category cells without the name stack */
+.cats .cat-text { padding: 56px 20px 44px; }
+.cats .cat-text h3 { font-size: clamp(1.7rem, 2.6vw, 2.3rem); margin-bottom: 12px; }
+.article-head { padding-top: clamp(36px, 5vw, 64px); }
+.article-head h1 { margin-top: 0; }

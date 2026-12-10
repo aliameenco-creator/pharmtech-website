@@ -93,19 +93,20 @@
       excerpt: "Freeze-dried powder, bacteriostatic water and temperature: the handling basics for research labs." }
   ];
   window.POSTS = POSTS;
-  var AUTHOR = "Ali Amin";
+  var AUTHOR = "Ali Amin", DATE = "Nov 21, 2026";
+  window.DATE = DATE;
 
   function postCard(p) {
     return '<a class="post" href="article.html?a=' + p.slug + '" data-tag="' + p.tag + '">' +
       '<div class="post-img"><img src="' + p.img + '" alt="" loading="lazy" width="1280" height="830"><span class="tag">' + p.tag + '</span></div>' +
       '<div class="post-body"><h3>' + p.title + '</h3><p>' + p.excerpt + '</p>' +
-      '<span class="post-meta"><span class="avatar-sm">AA</span>By ' + AUTHOR + ' · ' + p.mins + ' min read</span></div></a>';
+      '<span class="post-meta"><span class="avatar-sm">AA</span>By ' + AUTHOR + ' · ' + DATE + ' · ' + p.mins + ' min read</span></div></a>';
   }
   window.postCard = postCard;
   function postFeature(p) {
     return '<a class="feature" href="article.html?a=' + p.slug + '"><div class="feature-img"><img src="' + p.img + '" alt="" width="1280" height="830"></div>' +
-      '<div class="feature-body"><span class="kicker">Featured · ' + p.tag + '</span><h2>' + p.title + '</h2><p class="lead">' + p.excerpt + '</p>' +
-      '<span class="post-meta"><span class="avatar-sm">AA</span>By ' + AUTHOR + ' · ' + p.mins + ' min read</span><span class="btn violet">Read article</span></div></a>';
+      '<div class="feature-body"><span class="kicker">Featured</span><h2>' + p.title + '</h2><p class="lead">' + p.excerpt + '</p>' +
+      '<span class="post-meta"><span class="avatar-sm">AA</span>By ' + AUTHOR + ' · ' + DATE + ' · ' + p.mins + ' min read</span><span class="btn violet">Read article</span></div></a>';
   }
 
 
@@ -213,7 +214,7 @@
   window.addToCart = function (slug) { addBySlug(slug); };
 
   function lineHTML(i, big) {
-    return '<li class="line" data-id="' + i.id + '">' +
+    return '<li class="cart-line" data-id="' + i.id + '">' +
       '<a class="line-name" href="' + (i.slug === WATER.slug ? "shop.html" : "product.html?p=" + i.slug) + '">' + i.name + '</a>' +
       '<span class="line-variant">' + i.variant + ' · ' + money(i.price) + '</span>' +
       '<div class="line-qty"><button type="button" data-qty="-1" aria-label="One fewer">&minus;</button><span>' + i.qty + '</span><button type="button" data-qty="1" aria-label="One more">+</button></div>' +
@@ -270,7 +271,7 @@
     document.addEventListener("click", function (e) {
       if (e.target.closest("[data-close-cart]")) { e.preventDefault(); closeDrawer(); return; }
       if (e.target.closest("[data-open-cart]")) { e.preventDefault(); openDrawer(); return; }
-      var line = e.target.closest(".line");
+      var line = e.target.closest(".cart-line");
       if (!line) return;
       var id = line.dataset.id, item = loadCart().filter(function (i) { return i.id === id; })[0];
       if (!item) return;
