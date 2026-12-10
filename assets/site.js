@@ -67,7 +67,7 @@
   window.tile = tile;
 
   function productCard(p) {
-    return '<a class="card rv" href="product.html?p=' + p.slug + '" data-cat="' + p.cat + '">' +
+    return '<a class="card rv" href="product?p=' + p.slug + '" data-cat="' + p.cat + '">' +
       (p.badge ? '<span class="badge' + (p.badge === "New" ? " accent" : "") + '">' + p.badge + '</span>' : '') +
       tile(p) +
       '<div class="card-body"><h3>' + p.name + ' ' + p.mg + '</h3>' +
@@ -97,14 +97,14 @@
   window.DATE = DATE;
 
   function postCard(p) {
-    return '<a class="post" href="article.html?a=' + p.slug + '" data-tag="' + p.tag + '">' +
+    return '<a class="post" href="article?a=' + p.slug + '" data-tag="' + p.tag + '">' +
       '<div class="post-img"><img src="' + p.img + '" alt="" loading="lazy" width="1280" height="830"><span class="tag">' + p.tag + '</span></div>' +
       '<div class="post-body"><h3>' + p.title + '</h3><p>' + p.excerpt + '</p>' +
       '<span class="post-meta"><span class="avatar-sm">AA</span>By ' + AUTHOR + ' · ' + DATE + ' · ' + p.mins + ' min read</span></div></a>';
   }
   window.postCard = postCard;
   function postFeature(p) {
-    return '<a class="feature" href="article.html?a=' + p.slug + '"><div class="feature-img"><img src="' + p.img + '" alt="" width="1280" height="830"></div>' +
+    return '<a class="feature" href="article?a=' + p.slug + '"><div class="feature-img"><img src="' + p.img + '" alt="" width="1280" height="830"></div>' +
       '<div class="feature-body"><span class="kicker">Featured</span><h2>' + p.title + '</h2><p class="lead">' + p.excerpt + '</p>' +
       '<span class="post-meta"><span class="avatar-sm">AA</span>By ' + AUTHOR + ' · ' + DATE + ' · ' + p.mins + ' min read</span><span class="btn violet">Read article</span></div></a>';
   }
@@ -120,7 +120,7 @@
   window.label = label;
 
   function cell(p) {
-    return '<a class="cell" href="product.html?p=' + p.slug + '" data-cat="' + p.cat + '">' +
+    return '<a class="cell" href="product?p=' + p.slug + '" data-cat="' + p.cat + '">' +
       '<div class="cell-media">' + (p.badge ? '<span class="tag">' + p.badge + '</span>' : '') + label(p) +
       '<button class="plus" type="button" data-add="' + p.slug + '" aria-label="Add ' + p.name + ' ' + p.mg + ' to cart">+</button></div>' +
       '<div class="cell-info"><h3>' + p.name + ' ' + p.mg + '</h3>' + (p.blend ? '<span class="sub">' + p.contents + '</span>' : '<span class="sub">' + p.catLabel + '</span>') +
@@ -129,11 +129,11 @@
   window.cell = cell;
 
   var NAV = [
-    ["shop.html", "Shop"],
-    ["purity.html", "Lab testing"],
-    ["shop.html#incretin", "Incretin"],
-    ["shop.html#blends", "Blends"],
-    ["contact.html", "Contact"]
+    ["shop", "Shop"],
+    ["lab-testing", "Lab testing"],
+    ["shop#incretin", "Incretin"],
+    ["shop#blends", "Blends"],
+    ["contact", "Contact"]
   ];
 
   function brandMark(white) {
@@ -142,15 +142,15 @@
   }
 
   function header() {
-    var here = location.pathname.split("/").pop() || "index.html";
+    var here = location.pathname.split("/").pop().replace(/\.html$/, "");
     var links = NAV.map(function (n) {
       return '<a href="' + n[0] + '"' + (n[0] === here ? ' aria-current="page"' : '') + '>' + n[1] + '</a>';
     }).join("");
-    return '<div class="announce"><a href="purity.html"><span class="long">Every batch third-party tested. See the reports</span><span class="short">Every batch third-party tested</span></a></div>' +
+    return '<div class="announce"><a href="lab-testing"><span class="long">Every batch third-party tested. See the reports</span><span class="short">Every batch third-party tested</span></a></div>' +
       '<header class="site-header"><div class="wrap">' + brandMark() +
       '<nav class="nav" id="nav" aria-label="Main">' + links + '</nav>' +
       '<div class="head-actions">' +
-      '<a class="icon-btn" href="cart.html" data-open-cart aria-label="Cart">' + ICON.cart + '<span class="cart-count" id="cartCount">0</span></a>' +
+      '<a class="icon-btn" href="cart" data-open-cart aria-label="Cart">' + ICON.cart + '<span class="cart-count" id="cartCount">0</span></a>' +
       '<button class="icon-btn menu-toggle" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="nav">' + ICON.menu + '</button>' +
       '</div></div></header>';
   }
@@ -161,11 +161,11 @@
     return '<footer class="site-footer"><div class="wrap">' +
       '<div class="foot-top"><a href="./" aria-label="Pharmtech home"><img class="logo-xl" src="assets/logo-white.svg" alt="Pharmtech" width="560" height="120"></a>' + slogan + '</div>' +
       '<div class="foot-cols">' +
-      '<div><h4>Shop</h4><ul><li><a href="shop.html">Shop all</a></li><li><a href="shop.html#incretin">Incretin</a></li><li><a href="shop.html#blends">Blends</a></li><li><a href="shop.html#repair">Tissue research</a></li></ul></div>' +
-      '<div><h4>More</h4><ul><li><a href="purity.html">Lab testing</a></li><li><a href="purity.html#lookup">Batch reports</a></li><li><a href="blog.html">Blog</a></li></ul></div>' +
-      '<div><h4>Help</h4><ul><li><a href="contact.html">Contact us</a></li><li><a href="#">Shipping</a></li><li><a href="#">Account</a></li></ul></div>' +
+      '<div><h4>Shop</h4><ul><li><a href="shop">Shop all</a></li><li><a href="shop#incretin">Incretin</a></li><li><a href="shop#blends">Blends</a></li><li><a href="shop#repair">Tissue research</a></li></ul></div>' +
+      '<div><h4>More</h4><ul><li><a href="lab-testing">Lab testing</a></li><li><a href="lab-testing#lookup">Batch reports</a></li><li><a href="blog">Blog</a></li></ul></div>' +
+      '<div><h4>Help</h4><ul><li><a href="contact">Contact us</a></li><li><a href="#">Shipping</a></li><li><a href="#">Account</a></li></ul></div>' +
       '</div>' +
-      '<div class="foot-bottom"><span>&copy; ' + year + ' Pharmtech</span><span><a href="#">Disclaimer</a> · <a href="#">Privacy</a> · <a href="#">Terms</a> · <a href="credits.html">Photo credits</a></span><span>For research use only</span></div>' +
+      '<div class="foot-bottom"><span>&copy; ' + year + ' Pharmtech</span><span><a href="#">Disclaimer</a> · <a href="#">Privacy</a> · <a href="#">Terms</a> · <a href="credits">Photo credits</a></span><span>For research use only</span></div>' +
       '</div></footer>';
   }
 
@@ -212,14 +212,14 @@
 
   function lineHTML(i, big) {
     return '<li class="cart-line" data-id="' + i.id + '">' +
-      '<a class="line-name" href="' + (i.slug === WATER.slug ? "shop.html" : "product.html?p=" + i.slug) + '">' + i.name + '</a>' +
+      '<a class="line-name" href="' + (i.slug === WATER.slug ? "shop" : "product?p=" + i.slug) + '">' + i.name + '</a>' +
       '<span class="line-variant">' + i.variant + ' · ' + money(i.price) + '</span>' +
       '<div class="line-qty"><button type="button" data-qty="-1" aria-label="One fewer">&minus;</button><span>' + i.qty + '</span><button type="button" data-qty="1" aria-label="One more">+</button></div>' +
       '<span class="line-total">' + money(i.price * i.qty) + '</span>' +
       '<button type="button" class="line-remove" data-remove aria-label="Remove ' + i.name + '">Remove</button></li>';
   }
   function emptyHTML() {
-    return '<div class="cart-empty"><p class="display">Your cart is empty.</p><a class="btn violet" href="shop.html">Shop peptides</a></div>';
+    return '<div class="cart-empty"><p class="display">Your cart is empty.</p><a class="btn violet" href="shop">Shop peptides</a></div>';
   }
 
   function drawerHTML() {
@@ -229,7 +229,7 @@
       '<div class="drawer-body"><ul class="lines" id="drawerLines"></ul></div>' +
       '<footer class="drawer-foot" id="drawerFoot"><div class="sum"><span>Subtotal</span><strong id="drawerTotal"></strong></div>' +
       '<p class="sum-note">Shipping calculated at checkout.</p>' +
-      '<a class="btn violet block" href="cart.html">View cart</a>' +
+      '<a class="btn violet block" href="cart">View cart</a>' +
       '<button type="button" class="btn line block" data-close-cart>Keep shopping</button></footer></aside>';
   }
   function openDrawer() {
@@ -289,7 +289,7 @@
     ".split-panel, .shelf-foot, .tests article, .faq details, .contact-cards > *, .summary, .key-point, .author-box, .cta-panel, .gallery-solo, .coa";
   function reveal() {
     document.querySelectorAll(RV).forEach(function (el) {
-      if (el.classList.contains("rv") || el.closest(".hero-b, .drawer, .quote-band")) return;
+      if (el.classList.contains("rv") || el.closest(".hero-b, .drawer, .quote-band, .page-hero")) return;
       var i = 0, s = el; while ((s = s.previousElementSibling) && i < 6) if (s.matches(RV)) i++;
       el.classList.add("rv"); el.style.setProperty("--i", i);
     });
@@ -421,7 +421,7 @@
     });
     document.querySelectorAll("[data-catalogue]").forEach(function (el) {
       el.innerHTML = PRODUCTS.map(function (p) {
-        return '<li><a href="product.html?p=' + p.slug + '"><span class="cno">' + p.no + '</span><span class="nm">' + p.name + ' ' + p.mg + '</span><span class="pr">' + money(p.price) + '</span></a></li>';
+        return '<li><a href="product?p=' + p.slug + '"><span class="cno">' + p.no + '</span><span class="nm">' + p.name + ' ' + p.mg + '</span><span class="pr">' + money(p.price) + '</span></a></li>';
       }).join("");
     });
 
@@ -445,13 +445,19 @@
     });
     var hdr = document.querySelector(".site-header");
     if (hdr) { var onS = function () { hdr.classList.toggle("scrolled", window.scrollY > 8); }; window.addEventListener("scroll", onS, { passive: true }); onS(); }
-    // Home links point at "./" so the address bar shows the bare domain. Opened from disk there is no
-    // web server to serve index.html for a folder, so point them at the file directly.
-    if (location.protocol === "file:") document.querySelectorAll('a[href^="./"]').forEach(function (a) {
-      a.setAttribute("href", a.getAttribute("href").replace(/^\.\//, "index.html"));
-    });
+    // Links are written without ".html" (the server maps /shop to shop.html, see .htaccess).
+    // Opened straight from disk there is no server, so add the extension back when a link is clicked.
+    if (location.protocol === "file:") document.addEventListener("click", function (e) {
+      var a = e.target.closest && e.target.closest("a[href]"); if (!a) return;
+      var h = a.getAttribute("href");
+      if (/^(?:[a-z]+:|#|\/\/)/i.test(h)) return;
+      var m = h.match(/^([^?#]*)(.*)$/), path = m[1];
+      if (path === "./" || path === "") path = path ? "index.html" : "";
+      else if (!/\.[a-z0-9]+$/i.test(path)) path += ".html";
+      if (path) a.setAttribute("href", path + m[2]);
+    }, true);
     document.querySelectorAll("canvas.pulse-line").forEach(pulseLine);
-    document.querySelectorAll(".page-hero").forEach(function (h) { h.insertAdjacentHTML("beforeend", '<div class="dissolve dissolve-top" data-dissolve="violet" aria-hidden="true"></div>'); });
+    document.querySelectorAll(".page-hero > .wrap").forEach(function (h) { h.insertAdjacentHTML("beforeend", '<div class="dissolve dissolve-top" data-dissolve="light" aria-hidden="true"></div>'); });
     document.querySelectorAll("[data-dissolve]").forEach(dissolve);
     document.querySelectorAll("[data-rotator]").forEach(function (box) {
       var qs = box.querySelectorAll(".q"), dots = box.querySelector(".q-dots"), i = 0, timer;

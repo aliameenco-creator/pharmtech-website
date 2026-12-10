@@ -19,7 +19,7 @@
     <div class="wrap">
       <nav class="crumbs" aria-label="Breadcrumb"><a href="./">Home</a> / Lab testing</nav>
       <h1>Lab testing</h1>
-      <p class="lead">Every batch is tested by an independent laboratory before it goes on sale. This page explains what is tested and how to find the report for your vial.</p>
+      <p class="lead">What we test, and how to find the report for your vial.</p>
     </div>
   </section>
 
@@ -93,7 +93,7 @@
   </section>
 
   <section class="cta-band">
-    <div class="wrap"><h2>Every batch tested. Every report published.</h2><a class="btn line-white" href="shop.html">Shop peptides</a></div>
+    <div class="wrap"><h2>Every batch tested. Every report published.</h2><a class="btn line-white" href="shop">Shop peptides</a></div>
   </section>
 </main>
 
@@ -104,7 +104,7 @@ document.addEventListener("site:ready", function () {
   document.getElementById("coaForm").addEventListener("submit", function (e) {
     e.preventDefault();
     var v = document.getElementById("batch").value.trim(), out = document.getElementById("coaResult");
-    out.innerHTML = v ? "No report found for batch “" + v.replace(/[<>&]/g, "") + "”. Check the number on the vial label, or <a href=\"contact.html\" style=\"color:#fff\">contact us</a>." : "Enter the batch number from your vial.";
+    out.innerHTML = v ? "No report found for batch “" + v.replace(/[<>&]/g, "") + "”. Check the number on the vial label, or <a href=\"contact\" style=\"color:#fff\">contact us</a>." : "Enter the batch number from your vial.";
   });
 });
 </script>

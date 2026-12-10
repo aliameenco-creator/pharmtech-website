@@ -19,7 +19,7 @@
     <div class="wrap">
       <nav class="crumbs" aria-label="Breadcrumb"><a href="./">Home</a> / Shop</nav>
       <h1>Shop</h1>
-      <p class="lead">Every product is tested by an independent lab. The batch report is linked from each product page.</p>
+      <p class="lead">Every batch tested by an independent lab.</p>
     </div>
   </section>
 
@@ -62,7 +62,7 @@ document.addEventListener("site:ready", function () {
     chips.forEach(function (c) { c.setAttribute("aria-pressed", c.dataset.filter === f); });
     count.textContent = n + (n === 1 ? " product" : " products");
   }
-  chips.forEach(function (c) { c.addEventListener("click", function () { apply(c.dataset.filter); history.replaceState(null, "", c.dataset.filter === "all" ? "shop.html" : "#" + c.dataset.filter); }); });
+  chips.forEach(function (c) { c.addEventListener("click", function () { apply(c.dataset.filter); history.replaceState(null, "", c.dataset.filter === "all" ? "shop" : "#" + c.dataset.filter); }); });
   var start = location.hash.slice(1);
   apply(document.querySelector('.chip[data-filter="' + start + '"]') ? start : "all");
   window.addEventListener("hashchange", function () { var h = location.hash.slice(1); if (document.querySelector('.chip[data-filter="' + h + '"]')) apply(h); });
