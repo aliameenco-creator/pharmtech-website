@@ -31,8 +31,7 @@
         <div class="sum"><span>Subtotal</span><strong id="cartSubtotal"></strong></div>
         <div class="sum"><span>Shipping</span><span>Calculated at checkout</span></div>
         <div class="sum sum-total"><span>Total</span><strong id="cartTotal"></strong></div>
-        <label class="ruo"><input type="checkbox" id="ruo"> I confirm these products are for laboratory research use only.</label>
-        <button class="btn violet block" type="button" id="checkout" disabled>Proceed to checkout</button>
+        <button class="btn violet block" type="button" id="checkout">Proceed to checkout</button>
         <a class="btn line block" href="shop">Continue shopping</a>
         <ul class="plain sum-trust">
           <li><span data-icon="shield"></span>Every batch third-party tested</li>
@@ -47,8 +46,7 @@
 <script src="assets/site.js"></script>
 <script>
 document.addEventListener("site:ready", function () {
-  var ruo = document.getElementById("ruo"), go = document.getElementById("checkout");
-  ruo.addEventListener("change", function () { go.disabled = !ruo.checked; });
+  var go = document.getElementById("checkout");
   go.addEventListener("click", function () { toast("Checkout is connected in the WordPress (WooCommerce) build."); });
 });
 </script>

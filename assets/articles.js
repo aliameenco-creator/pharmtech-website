@@ -64,8 +64,7 @@ window.ARTICLES = {
       "<p>Lyophilised peptides are reconstituted with a sterile diluent, most often bacteriostatic water (sterile water with 0.9% benzyl alcohol, which slows microbial growth after the vial is opened).</p>",
       "<ul><li>Wipe the stopper with alcohol and let it dry.</li><li>Add the diluent slowly, running it down the inside wall of the vial rather than onto the powder.</li><li>Swirl gently until dissolved. Do not shake: foaming and shear can damage peptide chains.</li><li>Write the date of reconstitution on the vial.</li></ul>",
       "<h2>After reconstitution</h2>",
-      "<p>A peptide in solution is much less stable than the dry powder. Keep reconstituted vials refrigerated, protect them from light, and avoid repeated freezing and thawing. Stability varies by peptide, so follow the supplier's guidance for each compound.</p>",
-      "<p><em>For laboratory research use only.</em></p>"
+      "<p>A peptide in solution is much less stable than the dry powder. Keep reconstituted vials refrigerated, protect them from light, and avoid repeated freezing and thawing. Stability varies by peptide, so follow the supplier's guidance for each compound.</p>"
     ]
   }
 };

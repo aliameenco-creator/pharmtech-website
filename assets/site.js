@@ -165,7 +165,7 @@
       '<div><h4>More</h4><ul><li><a href="lab-testing">Lab testing</a></li><li><a href="lab-testing#lookup">Batch reports</a></li><li><a href="blog">Blog</a></li></ul></div>' +
       '<div><h4>Help</h4><ul><li><a href="contact">Contact us</a></li><li><a href="#">Shipping</a></li><li><a href="#">Account</a></li></ul></div>' +
       '</div>' +
-      '<div class="foot-bottom"><span>&copy; ' + year + ' Pharmtech</span><span><a href="#">Disclaimer</a> · <a href="#">Privacy</a> · <a href="#">Terms</a> · <a href="credits">Photo credits</a></span><span>For research use only</span></div>' +
+      '<div class="foot-bottom"><span>&copy; ' + year + ' Pharmtech</span><span><a href="#">Disclaimer</a> · <a href="#">Privacy</a> · <a href="#">Terms</a> · <a href="credits">Photo credits</a></span></div>' +
       '</div></footer>';
   }
 
