@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Article | Pharmtech</title>
+<meta name="description" content="Guides on peptide lab testing and handling from Pharmtech.">
+<link rel="stylesheet" href="assets/fonts.css">
+<link rel="stylesheet" href="assets/site.css">
+<link rel="stylesheet" href="assets/v3.css">
+</head>
+<body>
+<div data-include="header"></div>
+
+<main id="main">
+  <article class="article">
+    <header class="article-head">
+      <div class="wrap narrow">
+        <nav class="crumbs" aria-label="Breadcrumb"><a href="index.html">Home</a> / <a href="blog.html">Blog</a> / <span id="aCrumb"></span></nav>
+        <span class="kicker" id="aTag"></span>
+        <h1 id="aTitle"></h1>
+        <p class="lead" id="aExcerpt"></p>
+        <div class="byline"><span class="avatar-sm">AA</span><span><strong>Ali Amin</strong><span id="aMins"></span></span></div>
+      </div>
+    </header>
+
+    <figure class="article-img wrap"><img id="aImg" src="" alt="" width="1280" height="830"></figure>
+
+    <div class="wrap narrow article-body">
+      <aside class="key-point"><span class="kicker">Key point</span><p id="aKey"></p></aside>
+      <div id="aBody"></div>
+      <div class="author-box">
+        <span class="avatar-lg">AA</span>
+        <div><strong>Ali Amin</strong><p>Writes Pharmtech's guides on lab testing, batch reports and handling.</p></div>
+      </div>
+    </div>
+  </article>
+
+  <section class="section">
+    <div class="wrap">
+      <div class="shelf-head"><h2>Keep reading</h2><a class="btn line" href="blog.html">All articles</a></div>
+      <div class="post-grid" id="related"></div>
+    </div>
+  </section>
+
+  <section class="big-cta">
+    <div class="wrap">
+      <span class="kicker">Put it into practice</span>
+      <h2>Check your batch.</h2>
+      <a class="btn violet" href="purity.html#lookup">Find a batch report</a>
+    </div>
+  </section>
+</main>
+
+<div data-include="footer"></div>
+<script src="assets/articles.js"></script>
+<script src="assets/site.js"></script>
+<script>
+document.addEventListener("site:ready", function () {
+  var slug = new URLSearchParams(location.search).get("a") || POSTS[0].slug;
+  var post = POSTS.filter(function (p) { return p.slug === slug; })[0] || POSTS[0], a = ARTICLES[post.slug];
+  document.title = post.title + " | Pharmtech";
+  document.querySelector('meta[name=description]').setAttribute("content", post.excerpt);
+  document.getElementById("aCrumb").textContent = post.tag;
+  document.getElementById("aTag").textContent = post.tag;
+  document.getElementById("aTitle").textContent = post.title;
+  document.getElementById("aExcerpt").textContent = post.excerpt;
+  document.getElementById("aMins").textContent = post.mins + " min read";
+  var img = document.getElementById("aImg"); img.src = post.img; img.alt = "";
+  document.getElementById("aKey").textContent = a.key;
+  document.getElementById("aBody").innerHTML = a.body.join("");
+  document.getElementById("related").innerHTML = POSTS.filter(function (p) { return p.slug !== post.slug; }).map(postCard).join("");
+});
+</script>
+</body>
+</html>

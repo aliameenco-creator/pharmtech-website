@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cart | Pharmtech</title>
+<meta name="robots" content="noindex">
+<link rel="stylesheet" href="assets/fonts.css">
+<link rel="stylesheet" href="assets/site.css">
+<link rel="stylesheet" href="assets/v3.css">
+</head>
+<body>
+<div data-include="header"></div>
+
+<main id="main">
+  <section class="page-hero">
+    <div class="wrap">
+      <nav class="crumbs" aria-label="Breadcrumb"><a href="index.html">Home</a> / Cart</nav>
+      <h1>Your cart</h1>
+      <p class="lead" id="cartItems"></p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap cart-page" id="cartPage">
+      <ul class="lines lines-page" id="cartLines"></ul>
+
+      <aside class="summary" aria-label="Order summary">
+        <h2>Summary</h2>
+        <div class="sum"><span>Subtotal</span><strong id="cartSubtotal"></strong></div>
+        <div class="sum"><span>Shipping</span><span>Calculated at checkout</span></div>
+        <div class="sum sum-total"><span>Total</span><strong id="cartTotal"></strong></div>
+        <label class="ruo"><input type="checkbox" id="ruo"> I confirm these products are for laboratory research use only.</label>
+        <button class="btn violet block" type="button" id="checkout" disabled>Proceed to checkout</button>
+        <a class="btn line block" href="shop.html">Continue shopping</a>
+        <ul class="plain sum-trust">
+          <li><span data-icon="shield"></span>Every batch third-party tested</li>
+          <li><span data-icon="doc"></span>Batch report for every vial</li>
+        </ul>
+      </aside>
+    </div>
+  </section>
+</main>
+
+<div data-include="footer"></div>
+<script src="assets/site.js"></script>
+<script>
+document.addEventListener("site:ready", function () {
+  var ruo = document.getElementById("ruo"), go = document.getElementById("checkout");
+  ruo.addEventListener("change", function () { go.disabled = !ruo.checked; });
+  go.addEventListener("click", function () { toast("Checkout is connected in the WordPress (WooCommerce) build."); });
+});
+</script>
+</body>
+</html>

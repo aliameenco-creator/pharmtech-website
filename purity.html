@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Lab Testing &amp; Batch Reports | Pharmtech</title>
+<meta name="description" content="How every batch is tested for purity, identity and fill, and how to find its certificate of analysis.">
+<link rel="stylesheet" href="assets/fonts.css">
+<link rel="stylesheet" href="assets/site.css">
+<link rel="stylesheet" href="assets/v3.css">
+</head>
+<body>
+<div data-include="header"></div>
+
+<main id="main">
+  <section class="page-hero">
+    <div class="wrap">
+      <nav class="crumbs" aria-label="Breadcrumb"><a href="index.html">Home</a> / Lab testing</nav>
+      <h1>Lab testing</h1>
+      <p class="lead">Every batch is tested by an independent laboratory before it goes on sale. This page explains what is tested and how to find the report for your vial.</p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap">
+      <div class="split" style="align-items:end;margin-bottom:44px">
+        <h2 style="margin:0">Three tests on every batch</h2>
+        <p style="color:var(--ink-2);margin:0">A high purity figure on its own does not tell you how much peptide is in the vial, or that it is the right peptide. These three results together do.</p>
+      </div>
+      <div class="tests">
+        <article class="rv"><span class="ico" data-icon="flask"></span><h3>Purity (HPLC)</h3><p>High-performance liquid chromatography separates the sample and shows what share of it is the stated peptide.</p></article>
+        <article class="rv"><span class="ico" data-icon="shield"></span><h3>Identity (mass spec)</h3><p>Mass spectrometry measures the molecular mass, confirming the molecule is the one on the label.</p></article>
+        <article class="rv"><span class="ico" data-icon="scale"></span><h3>Fill</h3><p>The peptide content of the vial is measured and compared with the amount printed on the label.</p></article>
+      </div>
+    </div>
+  </section>
+
+  <section class="section ink" id="lookup">
+    <div class="wrap coa">
+      <div class="rv">
+        <h2>Find the report for your vial</h2>
+        <p style="color:rgba(255,255,255,.78)">The batch number is printed on the vial label and on the box.</p>
+        <form class="coa-form" id="coaForm" novalidate>
+          <label for="batch" style="position:absolute;left:-9999px">Batch number</label>
+          <input id="batch" name="batch" placeholder="Batch number" autocomplete="off" required>
+          <button class="btn accent" type="submit">Find report</button>
+        </form>
+        <p class="coa-result" id="coaResult" aria-live="polite"></p>
+      </div>
+      <div class="rv">
+        <h3 style="font-size:1.25rem;margin-bottom:18px">What to check on any certificate</h3>
+        <ul class="plain bullets">
+          <li><span class="ico" data-icon="doc"></span><div><strong>The batch number matches your vial</strong>A report for another batch tells you nothing about yours.</div></li>
+          <li><span class="ico" data-icon="flask"></span><div><strong>The lab is named</strong>Look for the laboratory's own name and details, not only the seller's logo.</div></li>
+          <li><span class="ico" data-icon="scale"></span><div><strong>Fill is reported in mg</strong>Purity alone does not show how much peptide the vial holds.</div></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="quote-band" aria-label="What experts say">
+    <div class="wrap quotes-rotator" data-rotator>
+      <figure class="q on">
+        <blockquote>&ldquo;Making sure that the peptide is pure is very important.&rdquo;</blockquote>
+        <figcaption>Andrew Huberman, PhD · Stanford neuroscientist · <a href="https://www.hubermanlab.com/episode/benefits-risks-of-peptide-therapeutics-for-physical-mental-health" target="_blank" rel="noopener">hubermanlab.com&nbsp;&#8599;</a></figcaption>
+      </figure>
+      <figure class="q">
+        <blockquote>&ldquo;&hellip;there could be all sorts of contaminants in that solution&hellip;&rdquo;</blockquote>
+        <figcaption>Jonathan Long, PhD · Stanford Medicine · <a href="https://med.stanford.edu/news/insights/2026/08/peptides-what-does-the-science-say.html" target="_blank" rel="noopener">med.stanford.edu&nbsp;&#8599;</a></figcaption>
+      </figure>
+      <figure class="q">
+        <blockquote>&ldquo;Oftentimes the peptides are not what they claim to be on the label.&rdquo;</blockquote>
+        <figcaption>Andrew Huberman, PhD · Huberman Lab · <a href="https://www.hubermanlab.com/episode/benefits-risks-of-peptide-therapeutics-for-physical-mental-health" target="_blank" rel="noopener">hubermanlab.com&nbsp;&#8599;</a></figcaption>
+      </figure>
+      <div class="q-dots" role="tablist" aria-label="Choose quote"></div>
+    </div>
+  </section>
+
+  <section class="section compare-v3">
+    <div class="wrap">
+      <h2 class="center" style="margin-bottom:36px">Not all peptides are the same.</h2>
+      <div class="cmp rv" role="table" aria-label="Pharmtech compared with other sources">
+        <div class="cmp-row cmp-head" role="row"><span role="columnheader"></span><span role="columnheader" class="cmp-us"><img src="assets/logo-white.svg" alt="Pharmtech"></span><span role="columnheader">Typical online seller</span><span role="columnheader">Unlabelled bulk</span></div>
+        <div class="cmp-row" role="row"><span role="cell">Independent lab test, every batch</span><span role="cell" class="cmp-us"><i class="y" data-icon="check"></i></span><span role="cell"><i class="n" data-icon="cross"></i></span><span role="cell"><i class="n" data-icon="cross"></i></span></div>
+        <div class="cmp-row" role="row"><span role="cell">Certificate published by batch number</span><span role="cell" class="cmp-us"><i class="y" data-icon="check"></i></span><span role="cell"><em>Sometimes</em></span><span role="cell"><i class="n" data-icon="cross"></i></span></div>
+        <div class="cmp-row" role="row"><span role="cell">Identity confirmed by mass spec</span><span role="cell" class="cmp-us"><i class="y" data-icon="check"></i></span><span role="cell"><i class="n" data-icon="cross"></i></span><span role="cell"><i class="n" data-icon="cross"></i></span></div>
+        <div class="cmp-row" role="row"><span role="cell">Vial fill measured, not assumed</span><span role="cell" class="cmp-us"><i class="y" data-icon="check"></i></span><span role="cell"><i class="n" data-icon="cross"></i></span><span role="cell"><i class="n" data-icon="cross"></i></span></div>
+      </div>
+      <p class="cmp-note">Comparison reflects common characteristics of each category, not any specific brand.</p>
+    </div>
+  </section>
+
+  <section class="cta-band">
+    <div class="wrap"><h2>Every batch tested. Every report published.</h2><a class="btn line-white" href="shop.html">Shop peptides</a></div>
+  </section>
+</main>
+
+<div data-include="footer"></div>
+<script src="assets/site.js"></script>
+<script>
+document.addEventListener("site:ready", function () {
+  document.getElementById("coaForm").addEventListener("submit", function (e) {
+    e.preventDefault();
+    var v = document.getElementById("batch").value.trim(), out = document.getElementById("coaResult");
+    out.innerHTML = v ? "No report found for batch “" + v.replace(/[<>&]/g, "") + "”. Check the number on the vial label, or <a href=\"contact.html\" style=\"color:#fff\">contact us</a>." : "Enter the batch number from your vial.";
+  });
+});
+</script>
+</body>
+</html>

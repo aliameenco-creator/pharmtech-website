@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Shop Research Peptides | Pharmtech</title>
+<meta name="description" content="Research peptides with a certificate of analysis published for every batch.">
+<link rel="stylesheet" href="assets/fonts.css">
+<link rel="stylesheet" href="assets/site.css">
+<link rel="stylesheet" href="assets/v3.css">
+</head>
+<body>
+<div data-include="header"></div>
+
+<main id="main">
+  <section class="page-hero">
+    <div class="wrap">
+      <nav class="crumbs" aria-label="Breadcrumb"><a href="index.html">Home</a> / Shop</nav>
+      <h1>Shop</h1>
+      <p class="lead">Every product is tested by an independent lab. The batch report is linked from each product page.</p>
+    </div>
+  </section>
+
+  <section class="section tight">
+    <div class="wrap">
+      <div class="chips" role="group" aria-label="Filter by category">
+        <button class="chip" type="button" data-filter="all" aria-pressed="true">All</button>
+        <button class="chip" type="button" data-filter="incretin" aria-pressed="false">Incretin research</button>
+        <button class="chip" type="button" data-filter="blends" aria-pressed="false">Blends</button>
+        <button class="chip" type="button" data-filter="repair" aria-pressed="false">Tissue research</button>
+        <button class="chip" type="button" data-filter="longevity" aria-pressed="false">Metabolic research</button>
+      </div>
+      <p class="small" id="count" aria-live="polite"></p>
+      <div class="grid cells" id="grid" data-cells="all"></div>
+
+      <div class="addon" style="margin-top:40px">
+        <div><h3>Bacteriostatic water, 30 ml</h3><p>Needed to reconstitute lyophilised peptides. Sold separately.</p></div>
+        <button class="btn violet" type="button" data-add="bac-water">Add to cart · $10.00</button>
+      </div>
+    </div>
+  </section>
+
+  <div class="ticker" aria-hidden="true"><div class="ticker-track">
+    <span>Third-party tested</span><span>Certificate for every batch</span><span>HPLC + mass spec</span><span>For research use only</span>
+    <span>Third-party tested</span><span>Certificate for every batch</span><span>HPLC + mass spec</span><span>For research use only</span>
+  </div></div>
+</main>
+
+<div data-include="footer"></div>
+<script src="assets/site.js"></script>
+<script>
+document.addEventListener("site:ready", function () {
+  var chips = document.querySelectorAll(".chip"), count = document.getElementById("count");
+  function apply(f) {
+    var n = 0;
+    document.querySelectorAll("#grid .cell").forEach(function (c) {
+      var show = f === "all" || c.dataset.cat === f;
+      c.classList.toggle("is-hidden", !show); if (show) n++;
+    });
+    chips.forEach(function (c) { c.setAttribute("aria-pressed", c.dataset.filter === f); });
+    count.textContent = n + (n === 1 ? " product" : " products");
+  }
+  chips.forEach(function (c) { c.addEventListener("click", function () { apply(c.dataset.filter); history.replaceState(null, "", c.dataset.filter === "all" ? "shop.html" : "#" + c.dataset.filter); }); });
+  var start = location.hash.slice(1);
+  apply(document.querySelector('.chip[data-filter="' + start + '"]') ? start : "all");
+  window.addEventListener("hashchange", function () { var h = location.hash.slice(1); if (document.querySelector('.chip[data-filter="' + h + '"]')) apply(h); });
+});
+</script>
+</body>
+</html>

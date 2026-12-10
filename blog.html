@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Blog | Pharmtech</title>
+<meta name="description" content="Guides on peptide lab testing, certificates of analysis and handling, by the Pharmtech team.">
+<link rel="stylesheet" href="assets/fonts.css">
+<link rel="stylesheet" href="assets/site.css">
+<link rel="stylesheet" href="assets/v3.css">
+</head>
+<body>
+<div data-include="header"></div>
+
+<main id="main">
+  <section class="page-hero">
+    <div class="wrap">
+      <nav class="crumbs" aria-label="Breadcrumb"><a href="index.html">Home</a> / Blog</nav>
+      <h1>The lab notes</h1>
+      <p class="lead">Plain guides to testing, reports and handling. No hype.</p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap">
+      <div class="post-feature" data-feature></div>
+      <div class="chips blog-chips" role="group" aria-label="Filter articles">
+        <button class="chip" type="button" data-tag="all" aria-pressed="true">All</button>
+        <button class="chip" type="button" data-tag="Lab testing" aria-pressed="false">Lab testing</button>
+        <button class="chip" type="button" data-tag="Incretin research" aria-pressed="false">Incretin research</button>
+        <button class="chip" type="button" data-tag="Handling" aria-pressed="false">Handling</button>
+      </div>
+      <div class="post-grid" data-posts="rest" id="posts"></div>
+    </div>
+  </section>
+</main>
+
+<div data-include="footer"></div>
+<script src="assets/site.js"></script>
+<script>
+document.addEventListener("site:ready", function () {
+  var chips = document.querySelectorAll(".blog-chips .chip");
+  chips.forEach(function (c) {
+    c.addEventListener("click", function () {
+      chips.forEach(function (o) { o.setAttribute("aria-pressed", o === c); });
+      document.querySelectorAll("#posts .post").forEach(function (p) {
+        p.classList.toggle("is-hidden", c.dataset.tag !== "all" && p.dataset.tag !== c.dataset.tag);
+      });
+    });
+  });
+});
+</script>
+</body>
+</html>

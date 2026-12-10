@@ -1,0 +1,17 @@
+Photo credits (required by the licences; add back to the live site before launch, e.g. footer or a Credits page)
+
+hero-vial.webp       Andrew R. Burgoyne, CC BY-SA 4.0   https://commons.wikimedia.org/w/index.php?curid=116535738
+lab-instruments.webp LukaszKatlewa, CC BY-SA 4.0        https://commons.wikimedia.org/w/index.php?curid=50745711
+lab-gloves.webp      IAEA Imagebank, CC BY 2.0          https://commons.wikimedia.org/w/index.php?curid=147200145
+lab-vials.webp       IAEA Imagebank, CC BY 2.0          https://commons.wikimedia.org/w/index.php?curid=147200284
+lab-scientist.webp   PEO ACWA, CC BY 2.0                https://commons.wikimedia.org/w/index.php?curid=95505664
+
+Also removed from the footer for the demo (2026-12-09, owner request), restore before launch:
+"All products are for laboratory research use only. Not for human or veterinary use, and not intended to diagnose,
+treat, cure or prevent any disease. People quoted on this site are not affiliated with Pharmtech and do not endorse its products."
+
+Blog card photos:
+blog-tlc.webp         Olivier Lemoine (Photo-Terroir.fr), CC BY-SA 4.0  https://commons.wikimedia.org/w/index.php?curid=38021579
+blog-instruments.webp Hey Paul from Sacramento, CC BY 2.0              https://commons.wikimedia.org/w/index.php?curid=18244416
+blog-plate.webp       CSIRO, CC BY 3.0                                  https://commons.wikimedia.org/w/index.php?curid=35498834
+blog-tubes.webp       Gannu03, CC BY-SA 4.0                             https://commons.wikimedia.org/w/index.php?curid=179993133
