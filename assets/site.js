@@ -133,7 +133,6 @@
     ["purity.html", "Lab testing"],
     ["shop.html#incretin", "Incretin"],
     ["shop.html#blends", "Blends"],
-    ["blog.html", "Blog"],
     ["contact.html", "Contact"]
   ];
 
