@@ -248,7 +248,11 @@
 
   function renderCart() {
     var c = loadCart(), n = cartCount(c);
-    var badge = document.getElementById("cartCount"); if (badge) badge.textContent = n;
+    var badge = document.getElementById("cartCount");
+    if (badge) {
+      if (badge.textContent !== String(n) && badge.dataset.ready) { badge.classList.remove("bump"); void badge.offsetWidth; badge.classList.add("bump"); }
+      badge.textContent = n; badge.dataset.ready = "1";
+    }
     var lines = document.getElementById("drawerLines");
     if (lines) {
       document.getElementById("drawerCount").textContent = n ? "(" + n + ")" : "";
@@ -283,11 +287,19 @@
     window.addEventListener("storage", function (e) { if (e.key === CART_KEY) renderCart(); });
   }
 
+  // Micro animations: sections and cards fade up as they enter, siblings staggered.
+  var RV = "main h2, main .lead, main .kicker, .cell, .post, .feature, .std, .cat, .trust > div, .cmp-row, .cmp-note, " +
+    ".split-panel, .shelf-foot, .tests article, .faq details, .contact-cards > *, .summary, .key-point, .author-box, .cta-panel, .gallery-solo, .coa";
   function reveal() {
+    document.querySelectorAll(RV).forEach(function (el) {
+      if (el.classList.contains("rv") || el.closest(".hero-b, .drawer, .quote-band")) return;
+      var i = 0, s = el; while ((s = s.previousElementSibling) && i < 6) if (s.matches(RV)) i++;
+      el.classList.add("rv"); el.style.setProperty("--i", i);
+    });
     var items = document.querySelectorAll(".rv:not(.in)");
     if (!("IntersectionObserver" in window)) { items.forEach(function (el) { el.classList.add("in"); }); return; }
     var io = new IntersectionObserver(function (entries) {
-      entries.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); } });
+      entries.forEach(function (e) { if (e.isIntersecting) { var t = e.target; t.classList.add("in"); io.unobserve(t); setTimeout(function () { t.classList.add("done"); }, 1400); } });
     }, { rootMargin: "0px 0px -8% 0px" });
     items.forEach(function (el) { io.observe(el); });
   }
@@ -429,6 +441,13 @@
       if (document.body.classList.contains("menu-open") && (e.target.closest(".nav a") || !e.target.closest(".nav, .menu-toggle"))) setMenu(false);
     });
 
+    document.querySelectorAll(".hero-b h1").forEach(function (h) {
+      h.innerHTML = h.textContent.trim().split(/\s+/).map(function (w, i) {
+        return '<span class="w"><span style="--i:' + i + '">' + w + '</span></span>';
+      }).join(" ");
+    });
+    var hdr = document.querySelector(".site-header");
+    if (hdr) { var onS = function () { hdr.classList.toggle("scrolled", window.scrollY > 8); }; window.addEventListener("scroll", onS, { passive: true }); onS(); }
     document.querySelectorAll("canvas.pulse-line").forEach(pulseLine);
     document.querySelectorAll(".page-hero").forEach(function (h) { h.insertAdjacentHTML("beforeend", '<div class="dissolve dissolve-top" data-dissolve="violet" aria-hidden="true"></div>'); });
     document.querySelectorAll("[data-dissolve]").forEach(dissolve);

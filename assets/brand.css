@@ -346,3 +346,68 @@ h3 { font-family: var(--display); font-weight: 600; line-height: 1.2; letter-spa
   .hero-bg::after { background: linear-gradient(0deg, #100333 0%, rgba(16, 3, 51, .7) 55%, rgba(42, 10, 143, .45) 100%); }
   .hero-b .dissolve { opacity: .7; }
 }
+
+/* ---------- Micro animations (all off for reduced motion) ---------- */
+:root { --ease: cubic-bezier(.2, .8, .2, 1); }
+.rv { opacity: 0; transform: translateY(22px); transition: opacity .7s var(--ease), transform .7s var(--ease); transition-delay: calc(var(--i, 0) * 80ms); }
+.rv.in { opacity: 1; transform: none; }
+.post.rv.in:hover { transform: translateY(-4px); transition-delay: 0s; }
+
+/* Hero: headline rises word by word, then copy and buttons follow */
+.hero-b h1 .w { display: inline-block; overflow: hidden; vertical-align: top; padding-bottom: .08em; margin-bottom: -.08em; }
+.hero-b h1 .w > span { display: inline-block; transform: translateY(105%); animation: rise .9s var(--ease) forwards; animation-delay: calc(.15s + var(--i) * 90ms); }
+.hero-b .lead, .hero-b .hero-actions { opacity: 0; transform: translateY(16px); animation: fadeUp .8s var(--ease) forwards; }
+.hero-b .lead { animation-delay: .65s; }
+.hero-b .hero-actions { animation-delay: .8s; }
+.hero-bg img { animation: settle 2.4s var(--ease) both; }
+@keyframes rise { to { transform: none; } }
+@keyframes fadeUp { to { opacity: 1; transform: none; } }
+@keyframes settle { from { transform: scale(1.08); opacity: 0; } to { transform: none; opacity: 1; } }
+
+/* Buttons: press, arrow nudge */
+.btn { transition: background .25s, color .25s, border-color .25s, transform .25s var(--ease), box-shadow .25s; }
+.btn.violet:hover, .btn.white:hover { box-shadow: 0 10px 24px rgba(71, 13, 229, .28); }
+.btn:active { transform: scale(.97); }
+
+/* Header gains a soft shadow once scrolled */
+.site-header { transition: box-shadow .3s ease; }
+.site-header.scrolled { box-shadow: 0 6px 24px rgba(9, 16, 30, .07); }
+
+/* Product cards: lift, + turns */
+.cell .cell-media { transition: border-color .3s, background .3s, transform .45s var(--ease), box-shadow .45s var(--ease); }
+.cell:hover .cell-media { transform: translateY(-4px); box-shadow: 0 16px 32px rgba(71, 13, 229, .12); }
+.cell .plus { transition: background .25s, transform .35s var(--ease); }
+.cell .plus:hover { transform: rotate(90deg); }
+.pmark::after { transition: transform .5s var(--ease); }
+.cell:hover .pmark::after { transform: translateX(6px); }
+
+/* Category and standards cards */
+.cat { transition: transform .45s var(--ease), box-shadow .45s var(--ease); }
+.cat:hover { transform: translateY(-6px); box-shadow: 0 22px 40px rgba(16, 3, 51, .22); }
+.std { transition: transform .45s var(--ease), box-shadow .45s var(--ease); }
+.std:hover { transform: translateY(-4px); box-shadow: 0 16px 32px rgba(9, 16, 30, .08); }
+.trust > div { transition: border-color .3s, transform .45s var(--ease); }
+.trust > div:hover { border-color: var(--soft); }
+.trust > div:hover svg { animation: nudge .6s var(--ease); }
+@keyframes nudge { 40% { transform: translateY(-4px); } }
+
+/* Cart badge bump when something is added */
+.cart-count.bump { animation: bump .5s var(--ease); }
+@keyframes bump { 0% { transform: scale(1); } 35% { transform: scale(1.45); } 100% { transform: scale(1); } }
+
+/* Comparison rows slide in; chips and links */
+.cmp-row.rv { transform: translateX(-14px); }
+.cmp-row.rv.in { transform: none; }
+.chip { transition: background .25s, color .25s, border-color .25s, transform .25s var(--ease); }
+.chip:hover { transform: translateY(-2px); border-color: var(--ink); }
+
+@media (prefers-reduced-motion: reduce) {
+  .rv, .cmp-row.rv { opacity: 1; transform: none; transition: none; }
+  .hero-b h1 .w > span, .hero-b .lead, .hero-b .hero-actions, .hero-bg img { animation: none; opacity: 1; transform: none; }
+  .cell:hover .cell-media, .cat:hover, .std:hover, .cell .plus:hover { transform: none; }
+  .cart-count.bump { animation: none; }
+}
+/* Stagger only for the entrance; hovers react at once, and cards keep their fade */
+.rv.done { transition-delay: 0s; }
+.cat, .std { transition: opacity .7s var(--ease), transform .45s var(--ease), box-shadow .45s var(--ease); }
+.trust > div { transition: opacity .7s var(--ease), border-color .3s, transform .7s var(--ease); }
