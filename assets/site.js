@@ -151,7 +151,6 @@
       '<header class="site-header"><div class="wrap">' + brandMark() +
       '<nav class="nav" id="nav" aria-label="Main">' + links + '</nav>' +
       '<div class="head-actions">' +
-      '<a class="icon-btn hide-sm" href="contact.html" aria-label="Account">' + ICON.user + '</a>' +
       '<a class="icon-btn" href="cart.html" data-open-cart aria-label="Cart">' + ICON.cart + '<span class="cart-count" id="cartCount">0</span></a>' +
       '<button class="icon-btn menu-toggle" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="nav">' + ICON.menu + '</button>' +
       '</div></div></header>';
