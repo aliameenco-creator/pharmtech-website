@@ -457,3 +457,32 @@ h3 { font-family: var(--display); font-weight: 600; line-height: 1.2; letter-spa
 .page-hero .crumbs a { color: var(--ink); }
 .page-hero .dissolve.dissolve-top { opacity: 1; }
 @media (prefers-reduced-motion: reduce) { .page-hero .lead { opacity: .85; } }
+
+/* ---------- Home hero, light: Soft gradient like the inner headers, Ink text ---------- */
+.hero-b { background: linear-gradient(100deg, #ecdcfd 0%, #d3aaf9 42%, #b383fb 100%); color: var(--ink); }
+.hero-b::before { background: radial-gradient(55% 75% at 8% 10%, rgba(255, 255, 255, .7), transparent 70%); }
+.hero-b h1 { color: var(--ink); }
+.hero-b .lead { color: rgba(9, 16, 30, .8); }
+.hero-bg img { opacity: .85; filter: grayscale(1) contrast(.95) brightness(1.15); }
+.hero-bg::before { mix-blend-mode: multiply; opacity: .55; background: linear-gradient(180deg, #d3aaf9, #975efc); }
+.hero-bg::after { background: linear-gradient(0deg, rgba(211, 170, 249, .9) 0%, rgba(211, 170, 249, 0) 35%); }
+.hero-b .dissolve { opacity: .75; }
+.hero-b .pulse-line { color: #470de5; opacity: .35; }
+.hero-b .btn.line { border-color: var(--ink); color: var(--ink); }
+.hero-b .btn.line:hover { background: var(--ink); color: #fff; }
+@media (max-width: 860px) {
+  .hero-bg img { opacity: .5; }
+  .hero-bg::after { background: linear-gradient(0deg, #d3aaf9 0%, rgba(211, 170, 249, .75) 50%, rgba(236, 220, 253, .65) 100%); }
+  .hero-b .dissolve { opacity: .45; }
+}
+/* Light hero, refined: the photo keeps only its light and shade, coloured by the Soft gradient */
+.hero-bg { background: linear-gradient(160deg, #e6d1fc 0%, #b383fb 100%); }
+.hero-bg img { mix-blend-mode: luminosity; opacity: .9; filter: grayscale(1) brightness(1.45) contrast(1.15); }
+.hero-bg::before { display: none; }
+.hero-bg::after { background: linear-gradient(0deg, rgba(196, 151, 251, .85) 0%, rgba(196, 151, 251, 0) 30%); }
+.hero-b .dissolve { opacity: .38; }
+@media (max-width: 860px) {
+  .hero-bg img { opacity: .55; }
+  .hero-bg::after { background: linear-gradient(0deg, #c9a0fa 0%, rgba(214, 178, 250, .8) 55%, rgba(236, 220, 253, .7) 100%); }
+  .hero-b .dissolve { opacity: .25; }
+}

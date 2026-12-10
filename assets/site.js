@@ -304,6 +304,7 @@
 
   // Live heartbeat trace (the logo's pulse), drawn like a monitor sweep.
   function pulseLine(cv) {
+    var RGB = (getComputedStyle(cv).color.match(/\d+/g) || [211, 170, 249]).slice(0, 3).join(",");   // line colour comes from CSS
     var ctx = cv.getContext("2d"), dpr = Math.min(window.devicePixelRatio || 1, 2);
     var W = 0, H = 0, ys = [], head = 0, last = 0, running = false, visible = true;
     var still = window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -332,12 +333,12 @@
         var behind = (tip - x + W + 1) % (W + 1);               // distance behind the tip, for the fading trail
         if (!still && behind > W - GAP) continue;      // erased gap just ahead of the tip
         var a = still ? .9 : Math.max(.08, 1 - behind / (W * .9));
-        ctx.strokeStyle = "rgba(211,170,249," + a.toFixed(3) + ")";
+        ctx.strokeStyle = "rgba(" + RGB + "," + a.toFixed(3) + ")";
         ctx.beginPath(); ctx.moveTo(x - 1, ys[x - 1]); ctx.lineTo(x, ys[x]); ctx.stroke();
       }
       if (!still) {
         var g = ctx.createRadialGradient(tip, ys[tip], 0, tip, ys[tip], 16);
-        g.addColorStop(0, "rgba(255,255,255,.95)"); g.addColorStop(.35, "rgba(151,94,252,.7)"); g.addColorStop(1, "rgba(151,94,252,0)");
+        g.addColorStop(0, "rgba(255,255,255,.95)"); g.addColorStop(.35, "rgba(" + RGB + ",.6)"); g.addColorStop(1, "rgba(" + RGB + ",0)");
         ctx.fillStyle = g; ctx.beginPath(); ctx.arc(tip, ys[tip], 16, 0, Math.PI * 2); ctx.fill();
       }
     }
