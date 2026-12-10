@@ -137,7 +137,7 @@
   ];
 
   function brandMark(white) {
-    return '<a class="brand" href="index.html" aria-label="' + BRAND.name + ' home">' +
+    return '<a class="brand" href="./" aria-label="' + BRAND.name + ' home">' +
       '<img class="logo" src="' + (white ? BRAND.logoWhite : BRAND.logo) + '" alt="' + BRAND.name + '" width="190" height="41"></a>';
   }
 
@@ -159,7 +159,7 @@
     var year = new Date().getFullYear();
     var slogan = '<p class="foot-slogan">Powering life, across the globe.</p>';
     return '<footer class="site-footer"><div class="wrap">' +
-      '<div class="foot-top"><a href="index.html" aria-label="Pharmtech home"><img class="logo-xl" src="assets/logo-white.svg" alt="Pharmtech" width="560" height="120"></a>' + slogan + '</div>' +
+      '<div class="foot-top"><a href="./" aria-label="Pharmtech home"><img class="logo-xl" src="assets/logo-white.svg" alt="Pharmtech" width="560" height="120"></a>' + slogan + '</div>' +
       '<div class="foot-cols">' +
       '<div><h4>Shop</h4><ul><li><a href="shop.html">Shop all</a></li><li><a href="shop.html#incretin">Incretin</a></li><li><a href="shop.html#blends">Blends</a></li><li><a href="shop.html#repair">Tissue research</a></li></ul></div>' +
       '<div><h4>More</h4><ul><li><a href="purity.html">Lab testing</a></li><li><a href="purity.html#lookup">Batch reports</a></li><li><a href="blog.html">Blog</a></li></ul></div>' +
@@ -445,6 +445,11 @@
     });
     var hdr = document.querySelector(".site-header");
     if (hdr) { var onS = function () { hdr.classList.toggle("scrolled", window.scrollY > 8); }; window.addEventListener("scroll", onS, { passive: true }); onS(); }
+    // Home links point at "./" so the address bar shows the bare domain. Opened from disk there is no
+    // web server to serve index.html for a folder, so point them at the file directly.
+    if (location.protocol === "file:") document.querySelectorAll('a[href^="./"]').forEach(function (a) {
+      a.setAttribute("href", a.getAttribute("href").replace(/^\.\//, "index.html"));
+    });
     document.querySelectorAll("canvas.pulse-line").forEach(pulseLine);
     document.querySelectorAll(".page-hero").forEach(function (h) { h.insertAdjacentHTML("beforeend", '<div class="dissolve dissolve-top" data-dissolve="violet" aria-hidden="true"></div>'); });
     document.querySelectorAll("[data-dissolve]").forEach(dissolve);
