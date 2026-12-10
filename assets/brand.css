@@ -411,3 +411,6 @@ h3 { font-family: var(--display); font-weight: 600; line-height: 1.2; letter-spa
 .rv.done { transition-delay: 0s; }
 .cat, .std { transition: opacity .7s var(--ease), transform .45s var(--ease), box-shadow .45s var(--ease); }
 .trust > div { transition: opacity .7s var(--ease), border-color .3s, transform .7s var(--ease); }
+/* The shelf scrolls sideways, which clips anything outside its box: give the hover lift and shadow room */
+.shelf { padding-top: 10px; padding-bottom: 28px; margin-top: -10px; margin-bottom: -28px; }
+.cell:hover .cell-media { box-shadow: 0 14px 24px -10px rgba(71, 13, 229, .25); }
