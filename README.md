@@ -1,9 +1,9 @@
-# Pharmtech website (design preview)
+# Pharmtech — brand system edition
 
-Static HTML preview of the Pharmtech peptide store, before the WordPress (WooCommerce) build.
-Pages: Home, Shop, Product (`product.html?p=<slug>`), Lab testing, Blog, Article (`article.html?a=<slug>`), Cart, Contact.
+Static HTML preview of the Pharmtech peptide store, rebuilt on the Pharmtech Brand Guidelines
+(Outfit headlines, Inter text, Primary Violet / Ink / White with Soft Violet and Lilac,
+Signature / Soft / Deep gradients, dissolve pattern, outline icons, slogan "Powering life, across the globe.").
 
-- Products, prices and blog posts are sample data in `assets/site.js` and `assets/articles.js`.
-- The cart is saved in the visitor's browser only; checkout is part of the WooCommerce build.
-- Search engines are blocked (`robots.txt` + noindex) while this is a preview.
-- Photo credits: `credits.html` (licences require visible credit).
+Same pages and content as the first preview (`redesign/peptides`), kept as a separate project.
+Open `index.html` in a browser. `assets/brand.css` holds the brand layer and loads after `site.css` and `v3.css`.
+Not for indexing yet: every page is `noindex` and `robots.txt` blocks crawlers.

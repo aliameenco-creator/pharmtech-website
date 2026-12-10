@@ -4,7 +4,7 @@
   "use strict";
 
   // Brand: Pharmtech, logo 3 from the brand sheet (manual-data/pharmtech/additional-data/Pharmtech-brand.pdf).
-  var BRAND = { name: "Pharmtech", logo: "assets/logo.svg", logoWhite: "assets/logo-white.png" };
+  var BRAND = { name: "Pharmtech", logo: "assets/logo.svg", logoWhite: "assets/logo-white.svg" };
   window.BRAND = BRAND;
 
   // Test catalogue: the client's product list (2026-12-09). Prices are sample values for the demo.
@@ -159,14 +159,14 @@
 
   function footer() {
     var year = new Date().getFullYear();
-    var pulse = '<svg class="foot-pulse" viewBox="0 0 260 90" fill="none" stroke="currentColor" stroke-width="7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 62h62l14-30 18 52 20-80 16 58h118"/></svg>';
+    var slogan = '<p class="foot-slogan">Powering life, across the globe.</p>';
     return '<footer class="site-footer"><div class="wrap">' +
-      '<div class="foot-top"><a href="index.html" aria-label="Pharmtech home"><img class="logo-xl" src="assets/logo-white.svg" alt="Pharmtech" width="560" height="120"></a>' + pulse + '</div>' +
+      '<div class="foot-top"><a href="index.html" aria-label="Pharmtech home"><img class="logo-xl" src="assets/logo-white.svg" alt="Pharmtech" width="560" height="120"></a>' + slogan + '</div>' +
       '<div class="foot-cols">' +
       '<div><h4>Shop</h4><ul><li><a href="shop.html">Shop all</a></li><li><a href="shop.html#incretin">Incretin</a></li><li><a href="shop.html#blends">Blends</a></li><li><a href="shop.html#repair">Tissue research</a></li></ul></div>' +
       '<div><h4>More</h4><ul><li><a href="purity.html">Lab testing</a></li><li><a href="purity.html#lookup">Batch reports</a></li><li><a href="blog.html">Blog</a></li></ul></div>' +
       '<div><h4>Help</h4><ul><li><a href="contact.html">Contact us</a></li><li><a href="#">Shipping</a></li><li><a href="#">Account</a></li></ul></div>' +
-      '<div class="foot-tag">Test everything.<br>Trust the report.</div>' +
+      '<div class="foot-tag">Research peptides with an independent lab report for every batch.</div>' +
       '</div>' +
       '<div class="foot-bottom"><span>&copy; ' + year + ' Pharmtech</span><span><a href="#">Disclaimer</a> · <a href="#">Privacy</a> · <a href="#">Terms</a> · <a href="credits.html">Photo credits</a></span><span>For research use only</span></div>' +
       '</div></footer>';
@@ -352,13 +352,35 @@
     start();
   }
 
+
+  // Brand "Dissolve" pattern: rounded squares that break up into dots, each shape drifting slowly.
+  function dissolve(el) {
+    var violet = el.dataset.dissolve === "violet", seed = 11;
+    function rnd() { seed = (seed * 16807) % 2147483647; return (seed - 1) / 2147483646; }
+    var W = 560, H = 320, c = 20, cols = W / c, rows = H / c, out = [];
+    for (var gx = 0; gx < cols; gx++) for (var gy = 0; gy < rows; gy++) {
+      var t = gx / cols, cy = Math.abs(gy - rows / 2) / (rows / 2);
+      var p = Math.pow(1 - t, 1.3) * (1 - Math.pow(cy, 2.2)) * 1.15;
+      if (rnd() > p) continue;
+      var x = gx * c + c / 2, y = gy * c + c / 2, o, anim = ' style="--o:{o};--d:' + (3 + rnd() * 5).toFixed(1) + 's;--l:-' + (rnd() * 8).toFixed(1) + 's"';
+      if (t < .5 && rnd() > t * 1.6) {
+        var sz = c * [.55, .7, .85][Math.floor(rnd() * 3)] * (1 - t * .5);
+        o = (violet ? .35 + rnd() * .65 : (.35 + rnd() * .65) * .32).toFixed(2);
+        out.push('<rect x="' + (x - sz / 2).toFixed(1) + '" y="' + (y - sz / 2).toFixed(1) + '" width="' + sz.toFixed(1) + '" height="' + sz.toFixed(1) + '" rx="' + (sz * .18).toFixed(1) + '" fill="' + (violet ? "#470DE5" : "#FFFFFF") + '"' + anim.replace("{o}", o) + '/>');
+      } else {
+        o = (violet ? .3 + rnd() * .6 : (.3 + rnd() * .6) * .45).toFixed(2);
+        out.push('<circle cx="' + x.toFixed(1) + '" cy="' + y.toFixed(1) + '" r="' + (c * .32 * (1 - t * .75)).toFixed(1) + '" fill="' + (violet ? "#975EFC" : "#D3AAF9") + '"' + anim.replace("{o}", o) + '/>');
+      }
+    }
+    el.innerHTML = '<svg viewBox="0 0 ' + W + ' ' + H + '" aria-hidden="true">' + out.join("") + '</svg>';
+  }
+
   document.addEventListener("DOMContentLoaded", function () {
     var h = document.querySelector("[data-include=header]");
     if (h) h.outerHTML = header();
     var f = document.querySelector("[data-include=footer]");
     if (f) f.outerHTML = footer();
 
-    document.body.insertAdjacentHTML("afterbegin", '<svg width="0" height="0" style="position:absolute" aria-hidden="true"><filter id="rough" x="-2%" y="-5%" width="104%" height="110%"><feTurbulence type="fractalNoise" baseFrequency="0.035" numOctaves="2" seed="7" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="2.6" xChannelSelector="R" yChannelSelector="G"/></filter></svg>');
     document.querySelectorAll("[data-cells]").forEach(function (el) {
       var list = el.dataset.cells === "all" ? PRODUCTS : PRODUCTS.filter(function (p) { return p.cat === el.dataset.cells; });
       el.innerHTML = list.map(cell).join("");
@@ -408,6 +430,8 @@
     });
 
     document.querySelectorAll("canvas.pulse-line").forEach(pulseLine);
+    document.querySelectorAll(".page-hero").forEach(function (h) { h.insertAdjacentHTML("beforeend", '<div class="dissolve dissolve-top" data-dissolve="violet" aria-hidden="true"></div>'); });
+    document.querySelectorAll("[data-dissolve]").forEach(dissolve);
     document.querySelectorAll("[data-rotator]").forEach(function (box) {
       var qs = box.querySelectorAll(".q"), dots = box.querySelector(".q-dots"), i = 0, timer;
       qs.forEach(function (q, k) {
