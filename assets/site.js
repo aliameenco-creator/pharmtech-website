@@ -166,7 +166,6 @@
       '<div><h4>Shop</h4><ul><li><a href="shop.html">Shop all</a></li><li><a href="shop.html#incretin">Incretin</a></li><li><a href="shop.html#blends">Blends</a></li><li><a href="shop.html#repair">Tissue research</a></li></ul></div>' +
       '<div><h4>More</h4><ul><li><a href="purity.html">Lab testing</a></li><li><a href="purity.html#lookup">Batch reports</a></li><li><a href="blog.html">Blog</a></li></ul></div>' +
       '<div><h4>Help</h4><ul><li><a href="contact.html">Contact us</a></li><li><a href="#">Shipping</a></li><li><a href="#">Account</a></li></ul></div>' +
-      '<div class="foot-tag">Research peptides with an independent lab report for every batch.</div>' +
       '</div>' +
       '<div class="foot-bottom"><span>&copy; ' + year + ' Pharmtech</span><span><a href="#">Disclaimer</a> · <a href="#">Privacy</a> · <a href="#">Terms</a> · <a href="credits.html">Photo credits</a></span><span>For research use only</span></div>' +
       '</div></footer>';

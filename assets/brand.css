@@ -414,3 +414,6 @@ h3 { font-family: var(--display); font-weight: 600; line-height: 1.2; letter-spa
 /* The shelf scrolls sideways, which clips anything outside its box: give the hover lift and shadow room */
 .shelf { padding-top: 10px; padding-bottom: 28px; margin-top: -10px; margin-bottom: -28px; }
 .cell:hover .cell-media { box-shadow: 0 14px 24px -10px rgba(71, 13, 229, .25); }
+/* Footer: three link columns, no tagline column */
+.foot-cols { grid-template-columns: repeat(3, minmax(0, 220px)); }
+@media (max-width: 760px) { .foot-cols { grid-template-columns: 1fr 1fr; } }
